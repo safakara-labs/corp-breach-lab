@@ -13,6 +13,8 @@ services:
         ipv4_address: 10.10.0.254
       net-dmz:
         ipv4_address: 10.20.0.254
+      net-internal:
+        ipv4_address: 10.30.0.254
 
   attacker:
     image: alpine:3.22
@@ -34,6 +36,16 @@ services:
       net-dmz:
         ipv4_address: 10.20.0.20
 
+  db:
+    image: alpine:3.22
+    command: sh -c "ip route replace default via 10.30.0.254 && exec sleep infinity"
+    init: true
+    cap_add:
+      - NET_ADMIN
+    networks:
+      net-internal:
+        ipv4_address: 10.30.0.10
+
 networks:
   net-attacker:
     driver: macvlan
@@ -47,3 +59,9 @@ networks:
     ipam:
       config:
         - subnet: 10.20.0.0/24
+  net-internal:
+    driver: macvlan
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.30.0.0/24
