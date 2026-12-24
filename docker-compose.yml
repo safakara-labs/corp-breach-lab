@@ -1,7 +1,10 @@
 services:
   fw:
-    image: alpine:3.22
-    command: sleep infinity
+    build:
+      context: .
+      dockerfile: images/fw.Dockerfile
+    cap_add:
+      - NET_ADMIN
     init: true
     sysctls:
       - net.ipv4.ip_forward=1

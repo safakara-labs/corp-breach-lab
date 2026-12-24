@@ -1,0 +1,10 @@
+table inet lab
+delete table inet lab
+table inet lab {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    ip saddr 10.10.0.0/24 ip daddr 10.20.0.0/24 accept
+    ip saddr 10.20.0.0/24 ip daddr 10.10.0.0/24 accept
+  }
+}
