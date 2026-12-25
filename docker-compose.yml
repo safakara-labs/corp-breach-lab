@@ -37,11 +37,18 @@ services:
         ipv4_address: 10.20.0.20
 
   db:
-    image: alpine:3.22
-    command: sh -c "ip route replace default via 10.30.0.254 && exec sleep infinity"
+    build:
+      context: .
+      dockerfile: images/db.Dockerfile
+    entrypoint: sh -c "ip route replace default via 10.30.0.254 && exec docker-entrypoint.sh mariadbd"
     init: true
     cap_add:
       - NET_ADMIN
+    environment:
+      MARIADB_DATABASE: dvwa
+      MARIADB_USER: dvwa
+      MARIADB_PASSWORD: p@ssw0rd
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
     networks:
       net-internal:
         ipv4_address: 10.30.0.10
