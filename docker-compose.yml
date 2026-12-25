@@ -27,11 +27,19 @@ services:
         ipv4_address: 10.10.0.10
 
   web:
-    image: alpine:3.22
-    command: sh -c "ip route replace default via 10.20.0.254 && exec sleep infinity"
+    build:
+      context: .
+      dockerfile: images/web.Dockerfile
+    entrypoint: sh -c "ip route replace default via 10.20.0.254 && exec docker-php-entrypoint apache2-foreground"
     init: true
     cap_add:
       - NET_ADMIN
+    environment:
+      DB_SERVER: 10.30.0.10
+      DB_DATABASE: dvwa
+      DB_USER: dvwa
+      DB_PASSWORD: p@ssw0rd
+      DEFAULT_SECURITY_LEVEL: low
     networks:
       net-dmz:
         ipv4_address: 10.20.0.20
