@@ -60,6 +60,22 @@ services:
     networks:
       net-internal:
         ipv4_address: 10.30.0.10
+  viewer:
+    build:
+      context: .
+      dockerfile: images/viewer.Dockerfile
+    command: sh -c "ip route add 10.20.0.0/24 via 10.10.0.254 && exec socat TCP-LISTEN:8080,fork,reuseaddr TCP:10.20.0.20:80"
+    init: true
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=0
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      net-view: {}
+      net-attacker:
+        ipv4_address: 10.10.0.20
 
 networks:
   net-attacker:
@@ -68,6 +84,9 @@ networks:
     ipam:
       config:
         - subnet: 10.10.0.0/24
+  net-view:
+    driver: bridge
+
   net-dmz:
     driver: macvlan
     internal: true
