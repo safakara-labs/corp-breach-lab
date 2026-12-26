@@ -6,5 +6,6 @@ table inet lab {
     ct state established,related accept
     ip saddr 10.10.0.0/24 ip daddr 10.20.0.20 tcp dport 80 accept
     ip saddr 10.20.0.20 ip daddr 10.30.0.10 tcp dport 3306 accept
+    ip saddr 10.20.0.20 ip daddr 10.40.0.10 tcp dport { 1514, 1515 } accept
   }
 }

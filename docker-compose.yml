@@ -15,6 +15,8 @@ services:
         ipv4_address: 10.20.0.254
       net-internal:
         ipv4_address: 10.30.0.254
+      net-mgmt:
+        ipv4_address: 10.40.0.254
 
   attacker:
     image: alpine:3.22
@@ -30,7 +32,7 @@ services:
     build:
       context: .
       dockerfile: images/web.Dockerfile
-    entrypoint: sh -c "ip route replace default via 10.20.0.254 && exec docker-php-entrypoint apache2-foreground"
+    entrypoint: sh -c "ip route replace default via 10.20.0.254 && /var/ossec/bin/wazuh-control start && exec docker-php-entrypoint apache2-foreground"
     init: true
     cap_add:
       - NET_ADMIN
@@ -60,6 +62,7 @@ services:
     networks:
       net-internal:
         ipv4_address: 10.30.0.10
+
   viewer:
     build:
       context: .
@@ -86,7 +89,6 @@ networks:
         - subnet: 10.10.0.0/24
   net-view:
     driver: bridge
-
   net-dmz:
     driver: macvlan
     internal: true
@@ -99,3 +101,9 @@ networks:
     ipam:
       config:
         - subnet: 10.30.0.0/24
+  net-mgmt:
+    driver: macvlan
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.40.0.0/24

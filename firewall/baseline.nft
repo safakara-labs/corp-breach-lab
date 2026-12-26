@@ -8,5 +8,6 @@ table inet lab {
     ip saddr 10.20.0.0/24 ip daddr 10.10.0.0/24 accept
     ip saddr 10.20.0.0/24 ip daddr 10.30.0.0/24 accept
     ip saddr 10.30.0.0/24 ip daddr 10.20.0.0/24 accept
+    ip saddr 10.20.0.20 ip daddr 10.40.0.10 tcp dport { 1514, 1515 } accept
   }
 }

@@ -1,0 +1,21 @@
+services:
+  wazuh.manager:
+    sysctls:
+      - net.ipv4.ip_forward=0
+    networks:
+      default: {}
+      net-mgmt:
+        ipv4_address: 10.40.0.10
+
+  mgmt-route:
+    image: alpine:3.22
+    network_mode: "service:wazuh.manager"
+    command: sh -c "ip route replace 10.20.0.0/24 via 10.40.0.254 && exec sleep infinity"
+    init: true
+    cap_add:
+      - NET_ADMIN
+
+networks:
+  net-mgmt:
+    external: true
+    name: corp-breach-lab_net-mgmt
