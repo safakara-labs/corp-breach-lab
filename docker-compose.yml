@@ -80,6 +80,18 @@ services:
       net-attacker:
         ipv4_address: 10.10.0.20
 
+  suricata:
+    image: jasonish/suricata:8.0.9
+    network_mode: "service:fw"
+    command: --af-packet -k none -S /lab-rules/local.rules --set af-packet.0.interface=eth0 --set af-packet.1.interface=eth1 --set af-packet.1.cluster-id=98
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    volumes:
+      - ./detection/suricata:/lab-rules:ro
+      - suricata-logs:/var/log/suricata
+
 networks:
   net-attacker:
     driver: macvlan
@@ -107,3 +119,6 @@ networks:
     ipam:
       config:
         - subnet: 10.40.0.0/24
+
+volumes:
+  suricata-logs: {}

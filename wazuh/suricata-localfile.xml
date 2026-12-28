@@ -1,0 +1,7 @@
+<!-- Add to the end of config/wazuh_cluster/wazuh_manager.conf -->
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+  </localfile>
+</ossec_config>

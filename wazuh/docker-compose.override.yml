@@ -6,6 +6,8 @@ services:
       default: {}
       net-mgmt:
         ipv4_address: 10.40.0.10
+    volumes:
+      - suricata-logs:/var/log/suricata:ro
 
   mgmt-route:
     image: alpine:3.22
@@ -19,3 +21,8 @@ networks:
   net-mgmt:
     external: true
     name: corp-breach-lab_net-mgmt
+
+volumes:
+  suricata-logs:
+    external: true
+    name: corp-breach-lab_suricata-logs

@@ -1,0 +1,2 @@
+alert icmp any any -> any any (msg:"LAB ping"; itype:8; sid:1000001; rev:1;)
+alert http any any -> any any (msg:"LAB SQL injection attempt - UNION SELECT in URL"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; classtype:web-application-attack; sid:1000002; rev:1;)
