@@ -6,6 +6,8 @@ This project proves one full security loop: **build → attack → detect → ha
 
 > This is a portfolio project and a deliberately vulnerable lab. The passwords in it are fake, every container is cut off from the internet and from any real network, and nothing here should be exposed to a real network.
 
+**How I used AI:** I used AI as a guide while building this lab and to help write the documentation. I built the lab, ran every attack and took the screenshots myself.
+
 ---
 
 ## The breach in one picture
